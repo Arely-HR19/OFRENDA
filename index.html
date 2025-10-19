@@ -1,0 +1,247 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+    <title>Ofrenda</title>
+</head>
+<body>
+    
+<canvas id="myCanvas">
+    <!--El elemento HTML canvas se puede utilizar para dibujar gráficos a través de 
+        secuencias de comandos (por lo general JavaScript ).-->
+</canvas>
+
+<!-- Aquí va todo el código de three.js -->
+<!-- script type="importmap" importa las librerías necesarias para three.js-->
+<script src="./Font/CollegiateOutlineFLF_Regular.js"></script>
+<script type="importmap"> 
+    {
+        "imports":{
+            "three": "./js/three.module.js",
+            "three/OrbitControls": "./js/OrbitControls.js" 
+        }
+}
+</script>
+<script type="module"> 
+//🗃️🗃️ Mandar llamar a la librería
+    import * as THREE from 'three'; 
+    import {OrbitControls} from 'three/OrbitControls';
+    console.log(OrbitControls);
+
+    import{TextGeometry} from "./js/TextGeometry.js";
+import{FontLoader} from "./js/FontLoader.js"; 
+
+
+import CV from "./objetos/calavera.js";
+import CR from "./objetos/cruz.js";
+import BS from "./objetos/base.js";
+import BT from "./objetos/botella.js";
+import VL from "./objetos/vela.js";
+import S from "./objetos/sal.js";
+import CD from "./objetos/fotografia.js";
+import CD2 from "./objetos/fotografia_2.js";
+import CD3 from "./objetos/fotografia_3.js";
+import CM from "./objetos/camino.js";
+import PN from "./objetos/pan.js";
+import FL from "./objetos/florero.js";
+import TAM from "./objetos/tamales.js";
+import VS from "./objetos/vaso.js";
+import CAT from "./objetos/catrina.js";
+import PANN from "./objetos/pannn.js";
+import TAB from "./objetos/tapete.js";
+import MAN from "./objetos/mandarinas.js";
+import CZ from "./objetos/cruzz.js";
+import MN from "./objetos/manzana.js";
+import FN from "./objetos/fondo.js";
+import VELL from "./objetos/Vell.js";
+import CT from "./objetos/catrin.js";
+import GT from "./objetos/guitarra.js";
+
+//🕹️🕹️ Renderer - Realiza una conexión entre el código y el canvas
+    var renderer = new THREE.WebGLRenderer({
+    canvas: document.getElementById('myCanvas'), antialias: true,
+    });
+    renderer.setPixelRatio(window.decivePixelRatio);
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setClearColor(0x70707C);
+
+
+// 🎬 Creando nueva escena - Es el espacio donde se colocan los objetos
+    var scene = new THREE.Scene();
+    const loader = new THREE.TextureLoader();
+    const bgTexture = loader.load("./assets/fondo.jpg");
+    scene.background = bgTexture;
+
+//🎥🎥 Agregar una cámara de perspectiva
+    var camera = new THREE.PerspectiveCamera(70,window.innerWidth / window.innerHeight,0.1,2000
+      );
+    scene.add(camera);
+
+    //Settings de la cámara
+    camera.position.set(0, 4, 10);
+
+    // Añadiendo los OrbitControls
+    var controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.05;
+
+
+
+
+// Espacio para colocar los objetos
+///LUCES
+var light1 = new THREE.AmbientLight(0Xffffff,0.7);
+light1.position.set(25, 50, 25);
+scene.add(light1);
+
+//luz
+
+var sl02 = new THREE.SpotLight(0XF5B664,1,20,2,1,0);
+scene.add(sl02);
+sl02.position.set(-10,15,-37);
+scene.add(sl02.target);
+sl02.position.set(-10,15,-37);
+
+
+const calavera = CV({x:0, y:4.7, z:-14});
+scene.add(calavera); 
+
+const calavera2 = CV({x:-10, y:4.7, z:-14});
+scene.add(calavera2);
+
+const cruz = CR({x:0, y:14, z:-32});
+scene.add(cruz); 
+
+const base = BS({x:0, y:0, z:0});
+scene.add(base); 
+
+const botella = BT({x:-13, y:4.7, z:-18});
+scene.add(botella); 
+
+const botella2 = BT({x:7, y:10, z:-28});
+scene.add(botella2); 
+
+const vela = VL({x:0, y:12, z:-32});
+scene.add(vela);
+
+const vela2 =VL({x:7, y:12, z:-32});
+scene.add(vela2);
+
+const vela3 =VL({x:9.80, y:9, z:-19.80});
+scene.add(vela3);
+
+const vela4 =VL({x:-4.80, y:9, z:-19.80});
+scene.add(vela4);
+
+const vela5 =VL({x:1, y:12, z:-25});
+scene.add(vela5);
+
+const sal=S({x:0, y:10, z:-20});
+scene.add(sal);
+
+const foto=CD({x:0, y:13, z:-28});
+scene.add(foto);
+
+const foto2=CD2({x:-8, y:5, z:-13});
+scene.add(foto2);
+
+const foto3=CD3({x:8.5, y:5, z:-13});
+scene.add(foto3);
+
+const camino=CM({x:0, y:13, z:-28});
+scene.add(camino);
+
+const florero=FL({x:2, y:4.5, z:-32});
+scene.add(florero);
+
+const florero2=FL({x:27.50, y:4.5, z:-32});
+scene.add(florero2);
+
+const florero3=FL({x:27.50, y:4.5, z:-15.80});
+scene.add(florero3);
+
+const florero4=FL({x:2, y:4.5, z:-15.80});
+scene.add(florero4);
+
+const tamales=TAM({x:-6, y:0, z:-6});
+scene.add(tamales);
+
+const pannn=PANN({x:12, y:0, z:-10});
+scene.add(pannn);
+
+const tapete=TAB({x:-1, y:0, z:-10});
+scene.add(tapete);
+
+const pan=PN({x:-3, y:10, z:-23});
+scene.add(pan);
+
+const pan2=PN({x:-3, y:0, z:-23});
+scene.add(pan2);
+
+const pan3=PN({x:16.5, y:4.8, z:-25});
+scene.add(pan3);
+
+const mandarinas=MAN({x:12, y:4.7, z:-19});
+scene.add(mandarinas);
+
+const mandarinas2=MAN({x:-8, y:10, z:-28});
+scene.add(mandarinas2);
+
+const cruzz=CZ({x:0, y:0, z:-10});
+scene.add(cruzz);
+
+const vaso=VS({x:-4, y:9.10, z:-20});
+scene.add(vaso);
+
+const manzana=MN({x:14, y:1.10, z:-20});
+scene.add(manzana);
+
+const manzana2=MN({x:-3, y:-4, z:-25});
+scene.add(manzana2);
+
+const fondo=FN({x:8, y:-1.2, z:0});
+scene.add(fondo);
+
+const vell=VELL({x:0, y:1, z:-6});
+scene.add(vell);
+
+const vell2=VELL({x:-21.3, y:1, z:-25});
+vell2.rotation.y = -1.5708
+scene.add(vell2);
+
+const vell3=VELL({x:1.5, y:1, z:-25});
+vell3.rotation.y = -1.5708
+scene.add(vell3);
+
+const catrina=CAT({x:-25, y:0, z:-27  });
+scene.add(catrina);
+
+const catrin=CT({x:25, y:0, z:-20});
+catrin.rotation.y = 1.5
+scene.add(catrin);
+
+const guitarra=GT({x:-40, y:7.5, z:-10});
+guitarra.rotation.x = 1.57
+scene.add(guitarra);
+
+
+
+
+//🎰🎰Rendering y animación
+    requestAnimationFrame(render);
+    function render() {
+
+    //🪄🪄 Animación - 
+
+  
+    
+
+    //🎮🎮Actualización del OrbitControls para generar la suavidad de movimiento
+    controls.update();
+
+    //Llamado para renderizar y volver a llamar a la misma función (render)
+    renderer.render(scene, camera);
+    requestAnimationFrame(render);
+    }
+</script>
+</body>
+</html>
